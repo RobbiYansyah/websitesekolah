@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Radar - Sekolah Kejuruan Unggulan</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #0b3b5c, #1b5a7a);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo h1 span {
+            color: #ffc107;
+            font-size: 1rem;
+            display: block;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            border-bottom-color: #ffc107;
+            color: #ffc107;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 40, 60, 0.8), rgba(0, 60, 90, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffc107;
+            color: #0b3b5c;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid #ffc107;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background: white;
+        }
+
+        section:nth-child(odd) {
+            background: #f0f4f8;
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            color: #0b3b5c;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2.section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffc107;
+            margin: 1rem auto;
+        }
+
+        /* Visi Misi Grid */
+        .visi-misi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .visi-box, .misi-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .visi-box h3, .misi-box h3 {
+            color: #0b3b5c;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #ffc107;
+            padding-left: 1rem;
+        }
+
+        .visi-content {
+            font-size: 1.3rem;
+            font-style: italic;
+            text-align: center;
+            color: #0b3b5c;
+            padding: 1rem;
+        }
+
+        .misi-list {
+            list-style: none;
+        }
+
+        .misi-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .misi-list i {
+            color: #ffc107;
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+
+        /* Program Grid */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .program-card i {
+            font-size: 3.5rem;
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        .program-card h4 {
+            font-size: 1.5rem;
+            color: #0b3b5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-card .akreditasi {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Berita Grid */
+        .berita-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .berita-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .berita-image {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .berita-content {
+            padding: 1.5rem;
+        }
+
+        .berita-tanggal {
+            color: #ffc107;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .berita-judul {
+            font-size: 1.3rem;
+            color: #0b3b5c;
+            margin-bottom: 1rem;
+        }
+
+        /* Nilai-Nilai Sekolah (menggantikan Guru) */
+        .nilai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .nilai-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .nilai-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .nilai-icon {
+            width: 80px;
+            height: 80px;
+            background: #ffc107;
+            color: #0b3b5c;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .nilai-title {
+            font-size: 1.5rem;
+            color: #0b3b5c;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .nilai-desc {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Admin Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal h3 {
+            color: #0b3b5c;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f4f6f9;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: #0b3b5c;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-menu {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 1rem 2rem;
+            background: white;
+            border-bottom: 2px solid #ffc107;
+        }
+
+        .admin-menu button {
+            padding: 0.8rem 1.5rem;
+            background: #f0f4f8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #0b3b5c;
+        }
+
+        .admin-menu button.active {
+            background: #ffc107;
+            color: #0b3b5c;
+        }
+
+        .admin-content {
+            padding: 2rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .admin-table th {
+            background: #0b3b5c;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            text-decoration: none;
+            margin-right: 0.3rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background: #28a745;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b3b5c;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0b3b5c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                width: 100%;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem 0;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .visi-misi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>SMK RADAR <span>Mencetak Generasi Unggul & Berkarakter</span></h1>
+            </div>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#visi-misi">Visi Misi</a></li>
+                    <li><a href="#program">Program Keahlian</a></li>
+                    <li><a href="#berita">Berita</a></li>
+                    <li><a href="#nilai">Nilai-Nilai</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Selamat Datang di SMK Radar</h2>
+            <p>Sekolah Menengah Kejuruan dengan standar industri, siap mencetak lulusan yang kompeten, inovatif, dan berakhlak mulia.</p>
+        </div>
+    </section>
+
+    <!-- Visi Misi Section -->
+    <section id="visi-misi">
+        <div class="container">
+            <h2 class="section-title">Visi & Misi</h2>
+            <div class="visi-misi-grid" id="visiMisiContainer">
+                <!-- Akan diisi JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Keahlian Section -->
+    <section id="program">
+        <div class="container">
+            <h2 class="section-title">Program Keahlian</h2>
+            <div class="program-grid" id="programContainer">
+                <!-- Akan diisi JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita Section -->
+    <section id="berita">
+        <div class="container">
+            <h2 class="section-title">Berita & Pengumuman</h2>
+            <div class="berita-grid" id="beritaContainer">
+                <!-- Akan diisi JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nilai-Nilai Sekolah (menggantikan Guru) -->
+    <section id="nilai">
+        <div class="container">
+            <h2 class="section-title">Nilai-Nilai SMK Radar</h2>
+            <div class="nilai-grid" id="nilaiContainer">
+                <!-- Akan diisi JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>SMK Radar</h4>
+                <p>Jalan Pendidikan No. 123, Kelurahan Harapan, Kecamatan Maju, Kota Cerdas, 12345</p>
+                <p><i class="fas fa-phone-alt"></i> (021) 12345678</p>
+                <p><i class="fas fa-envelope"></i> info@smkradar.sch.id</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tautan Cepat</h4>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#visi-misi">Visi Misi</a></li>
+                    <li><a href="#program">Program Keahlian</a></li>
+                    <li><a href="#nilai">Nilai-Nilai</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container copyright">
+            &copy; 2025 SMK Radar. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Admin Link (tersembunyi tapi bisa diklik) -->
+    <div class="admin-link" onclick="showModal('login')">
+        <i class="fas fa-user-shield"></i>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="hideModal('login')">&times;</span>
+            <h3>Login Admin</h3>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan password">
+            </div>
+            <button class="btn" onclick="loginAdmin()" style="width: 100%;">Login</button>
+            <p style="text-align: center; margin-top: 1rem; color: #666;">Username: admin | Password: admin123</p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-school"></i> Panel Admin SMK Radar</h2>
+            <button class="btn" onclick="logoutAdmin()" style="background: #dc3545; color: white;">Logout</button>
+        </div>
+        <div class="admin-menu">
+            <button onclick="showAdminContent('jurusan')" class="active" id="menuJurusan">Jurusan</button>
+            <button onclick="showAdminContent('berita')" id="menuBerita">Berita</button>
+            <button onclick="showAdminContent('nilai')" id="menuNilai">Nilai-Nilai</button>
+            <button onclick="showAdminContent('visimisi')" id="menuVisimisi">Visi Misi</button>
+        </div>
+        <div class="admin-content" id="adminContent">
+            <!-- Akan diisi JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA DEFAULT (akan disimpan di LocalStorage)
+        // ============================================
+        const defaultData = {
+            admin: {
+                username: 'admin',
+                password: 'admin123'
+            },
+            visi: 'Terwujudnya SMK Radar sebagai pusat pendidikan kejuruan yang unggul dalam prestasi, berkarakter pancasila, dan berwawasan global pada tahun 2030',
+            misi: [
+                'Menyelenggarakan pendidikan vokasi yang relevan dengan kebutuhan dunia usaha dan industri.',
+                'Membentuk peserta didik yang beriman, bertakwa, dan berakhlak mulia melalui kegiatan keagamaan dan budaya positif.',
+                'Mengembangkan kompetensi tenaga pendidik dan kependidikan yang profesional dan inovatif.',
+                'Membangun kemitraan dengan industri dan perguruan tinggi untuk meningkatkan kualitas lulusan.',
+                'Menerapkan teknologi informasi dalam proses pembelajaran dan manajemen sekolah.'
+            ],
+            jurusan: [
+                {id: 1, nama: 'Rekayasa Perangkat Lunak', singkatan: 'RPL', deskripsi: 'Belajar coding, pengembangan aplikasi web & mobile, UI/UX design, dan basis data.', ikon: 'fa-laptop-code', akreditasi: 'A'},
+                {id: 2, nama: 'Teknik Komputer & Jaringan', singkatan: 'TKJ', deskripsi: 'Administrator jaringan, keamanan siber, konfigurasi server, dan troubleshooting.', ikon: 'fa-network-wired', akreditasi: 'A'},
+                {id: 3, nama: 'Multimedia', singkatan: 'MM', deskripsi: 'Desain grafis, animasi 2D/3D, videografi, fotografi, dan produksi konten kreatif.', ikon: 'fa-video', akreditasi: 'A'},
+                {id: 4, nama: 'Bisnis Digital', singkatan: 'BD', deskripsi: 'Pemasaran online, e-commerce, manajemen bisnis, dan kewirausahaan digital.', ikon: 'fa-chart-line', akreditasi: 'B'}
+            ],
+            berita: [
+                {id: 1, judul: 'PPDB 2025/2026 Telah Dibuka', isi: 'Pendaftaran peserta didik baru jalur prestasi dan regulasi dibuka mulai 1 April 2025. Kuota terbatas!', tanggal: '2025-03-15', penulis: 'Humas SMK Radar', views: 150},
+                {id: 2, judul: 'Tim Robotik SMK Radar Juara 1 Nasional', isi: 'Tim robotik berhasil meraih medali emas dalam ajang Kontes Robot Indonesia 2025 di Yogyakarta.', tanggal: '2025-03-10', penulis: 'Waka Kesiswaan', views: 230},
+                {id: 3, judul: 'Kunjungan Industri ke PT Teknologi Nusantara', isi: 'Siswa kelas XI RPL dan TKJ melakukan kunjungan industri untuk menambah wawasan dunia kerja.', tanggal: '2025-02-28', penulis: 'Humas', views: 89}
+            ],
+            nilai: [
+                {id: 1, judul: 'Integritas', deskripsi: 'Menjunjung tinggi kejujuran, tanggung jawab, dan konsistensi dalam setiap tindakan.', ikon: 'fa-handshake'},
+                {id: 2, judul: 'Profesionalisme', deskripsi: 'Bekerja dengan kompetensi tinggi, disiplin, dan komitmen terhadap mutu.', ikon: 'fa-briefcase'},
+                {id: 3, judul: 'Inovasi', deskripsi: 'Selalu mengembangkan ide kreatif dan solusi baru untuk kemajuan.', ikon: 'fa-lightbulb'},
+                {id: 4, judul: 'Kerjasama', deskripsi: 'Membangun sinergi dan kolaborasi untuk mencapai tujuan bersama.', ikon: 'fa-hand-holding-heart'},
+                {id: 5, judul: 'Berakhlak Mulia', deskripsi: 'Mengedepankan nilai-nilai agama, sopan santun, dan etika dalam pergaulan.', ikon: 'fa-mosque'},
+                {id: 6, judul: 'Unggul', deskripsi: 'Terus berusaha menjadi yang terbaik dalam prestasi akademik maupun non-akademik.', ikon: 'fa-star'}
+            ]
+        };
+
+        // ============================================
+        // INISIALISASI LOCALSTORAGE
+        // ============================================
+        function initializeData() {
+            if (!localStorage.getItem('smkradar_initialized')) {
+                localStorage.setItem('smkradar_visi', defaultData.visi);
+                localStorage.setItem('smkradar_misi', JSON.stringify(defaultData.misi));
+                localStorage.setItem('smkradar_jurusan', JSON.stringify(defaultData.jurusan));
+                localStorage.setItem('smkradar_berita', JSON.stringify(defaultData.berita));
+                localStorage.setItem('smkradar_nilai', JSON.stringify(defaultData.nilai));
+                localStorage.setItem('smkradar_initialized', 'true');
+            }
+        }
+
+        // ============================================
+        // FUNGSI TAMPILKAN DATA
+        // ============================================
+        function displayVisiMisi() {
+            const visi = localStorage.getItem('smkradar_visi') || defaultData.visi;
+            const misi = JSON.parse(localStorage.getItem('smkradar_misi') || JSON.stringify(defaultData.misi));
+            
+            let html = `
+                <div class="visi-box">
+                    <h3>Visi</h3>
+                    <div class="visi-content">${visi}</div>
+                </div>
+                <div class="misi-box">
+                    <h3>Misi</h3>
+                    <ul class="misi-list">
+            `;
+            
+            misi.forEach((item, index) => {
+                html += `<li><i class="fas fa-check-circle"></i> ${item}</li>`;
+            });
+            
+            html += `</ul></div>`;
+            
+            document.getElementById('visiMisiContainer').innerHTML = html;
+        }
+
+        function displayJurusan() {
+            const jurusan = JSON.parse(localStorage.getItem('smkradar_jurusan') || JSON.stringify(defaultData.jurusan));
+            let html = '';
+            
+            jurusan.forEach(j => {
+                html += `
+                    <div class="program-card">
+                        <i class="fas ${j.ikon}"></i>
+                        <h4>${j.nama}</h4>
+                        <span class="akreditasi">Akreditasi ${j.akreditasi}</span>
+                        <p>${j.deskripsi}</p>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('programContainer').innerHTML = html;
+        }
+
+        function displayBerita() {
+            const berita = JSON.parse(localStorage.getItem('smkradar_berita') || JSON.stringify(defaultData.berita));
+            let html = '';
+            
+            berita.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal)).slice(0, 3).forEach(b => {
+                html += `
+                    <div class="berita-card">
+                        <div class="berita-image">
+                            <i class="fas fa-newspaper fa-4x"></i>
+                        </div>
+                        <div class="berita-content">
+                            <div class="berita-tanggal"><i class="far fa-calendar-alt"></i> ${formatDate(b.tanggal)}</div>
+                            <h3 class="berita-judul">${b.judul}</h3>
+                            <p>${b.isi.substring(0, 100)}...</p>
+                            <small><i class="fas fa-user"></i> ${b.penulis} | <i class="fas fa-eye"></i> ${b.views} views</small>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('beritaContainer').innerHTML = html;
+        }
+
+        function displayNilai() {
+            const nilai = JSON.parse(localStorage.getItem('smkradar_nilai') || JSON.stringify(defaultData.nilai));
+            let html = '';
+            
+            nilai.forEach(n => {
+                html += `
+                    <div class="nilai-card">
+                        <div class="nilai-icon">
+                            <i class="fas ${n.ikon}"></i>
+                        </div>
+                        <h3 class="nilai-title">${n.judul}</h3>
+                        <p class="nilai-desc">${n.deskripsi}</p>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('nilaiContainer').innerHTML = html;
+        }
+
+        // ============================================
+        // FUNGSI ADMIN PANEL
+        // ============================================
+        let currentEditId = null;
+        let currentEditType = null;
+
+        function showAdminContent(type) {
+            // Update active menu
+            document.querySelectorAll('.admin-menu button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`menu${type.charAt(0).toUpperCase() + type.slice(1)}`).classList.add('active');
+            
+            let html = '';
+            
+            if (type === 'jurusan') {
+                const jurusan = JSON.parse(localStorage.getItem('smkradar_jurusan'));
+                html = `
+                    <button class="btn-add" onclick="showAddForm('jurusan')"><i class="fas fa-plus"></i> Tambah Jurusan</button>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Jurusan</th>
+                                <th>Singkatan</th>
+                                <th>Akreditasi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                jurusan.forEach(j => {
+                    html += `
+                        <tr>
+                            <td>${j.id}</td>
+                            <td>${j.nama}</td>
+                            <td>${j.singkatan}</td>
+                            <td>${j.akreditasi}</td>
+                            <td>
+                                <button class="btn-edit" onclick="editItem('jurusan', ${j.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete" onclick="deleteItem('jurusan', ${j.id})"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `</tbody></table>`;
+            }
+            else if (type === 'berita') {
+                const berita = JSON.parse(localStorage.getItem('smkradar_berita'));
+                html = `
+                    <button class="btn-add" onclick="showAddForm('berita')"><i class="fas fa-plus"></i> Tambah Berita</button>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Judul</th>
+                                <th>Tanggal</th>
+                                <th>Penulis</th>
+                                <th>Views</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                berita.forEach(b => {
+                    html += `
+                        <tr>
+                            <td>${b.id}</td>
+                            <td>${b.judul}</td>
+                            <td>${b.tanggal}</td>
+                            <td>${b.penulis}</td>
+                            <td>${b.views}</td>
+                            <td>
+                                <button class="btn-edit" onclick="editItem('berita', ${b.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete" onclick="deleteItem('berita', ${b.id})"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `</tbody></table>`;
+            }
+            else if (type === 'nilai') {
+                const nilai = JSON.parse(localStorage.getItem('smkradar_nilai'));
+                html = `
+                    <button class="btn-add" onclick="showAddForm('nilai')"><i class="fas fa-plus"></i> Tambah Nilai</button>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Judul</th>
+                                <th>Deskripsi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                nilai.forEach(n => {
+                    html += `
+                        <tr>
+                            <td>${n.id}</td>
+                            <td>${n.judul}</td>
+                            <td>${n.deskripsi.substring(0, 50)}...</td>
+                            <td>
+                                <button class="btn-edit" onclick="editItem('nilai', ${n.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete" onclick="deleteItem('nilai', ${n.id})"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `</tbody></table>`;
+            }
+            else if (type === 'visimisi') {
+                const visi = localStorage.getItem('smkradar_visi');
+                const misi = JSON.parse(localStorage.getItem('smkradar_misi'));
+                
+                html = `
+                    <div class="form-container">
+                        <h3>Edit Visi</h3>
+                        <textarea id="editVisi" rows="4" style="width: 100%; padding: 10px; margin-bottom: 20px;">${visi}</textarea>
+                        <button class="btn" onclick="saveVisi()">Simpan Visi</button>
+                        
+                        <h3 style="margin-top: 30px;">Edit Misi</h3>
+                        <div id="misiList">
+                `;
+                
+                misi.forEach((m, index) => {
+                    html += `
+                        <div style="margin-bottom: 10px;">
+                            <input type="text" id="misi${index}" value="${m}" style="width: 80%; padding: 8px;">
+                            <button class="btn-delete" onclick="deleteMisi(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                        <button class="btn-add" onclick="addMisi()"><i class="fas fa-plus"></i> Tambah Misi</button>
+                        <button class="btn" onclick="saveAllMisi()" style="margin-top: 20px;">Simpan Semua Misi</button>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('adminContent').innerHTML = html;
+        }
+
+        function showAddForm(type) {
+            let html = `
+                <div class="form-container">
+                    <h3>Tambah ${type === 'nilai' ? 'Nilai' : type}</h3>
+                    <button class="btn" onclick="showAdminContent('${type}')" style="margin-bottom: 20px;">Kembali</button>
+            `;
+            
+            if (type === 'jurusan') {
+                html += `
+                    <div class="form-group">
+                        <label>Nama Jurusan</label>
+                        <input type="text" id="addNama" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Singkatan</label>
+                        <input type="text" id="addSingkatan" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea id="addDeskripsi" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ikon (contoh: fa-laptop-code)</label>
+                        <input type="text" id="addIkon" value="fa-laptop-code" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Akreditasi</label>
+                        <select id="addAkreditasi">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="saveAddJurusan()">Simpan</button>
+                `;
+            }
+            else if (type === 'berita') {
+                html += `
+                    <div class="form-group">
+                        <label>Judul Berita</label>
+                        <input type="text" id="addJudul" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Isi Berita</label>
+                        <textarea id="addIsi" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal</label>
+                        <input type="date" id="addTanggal" value="${new Date().toISOString().split('T')[0]}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Penulis</label>
+                        <input type="text" id="addPenulis" required>
+                    </div>
+                    <button class="btn" onclick="saveAddBerita()">Simpan</button>
+                `;
+            }
+            else if (type === 'nilai') {
+                html += `
+                    <div class="form-group">
+                        <label>Judul Nilai</label>
+                        <input type="text" id="addJudul" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea id="addDeskripsi" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ikon (contoh: fa-handshake)</label>
+                        <input type="text" id="addIkon" value="fa-handshake" required>
+                    </div>
+                    <button class="btn" onclick="saveAddNilai()">Simpan</button>
+                `;
+            }
+            
+            html += `</div>`;
+            document.getElementById('adminContent').innerHTML = html;
+        }
+
+        function editItem(type, id) {
+            currentEditId = id;
+            currentEditType = type;
+            
+            if (type === 'jurusan') {
+                const jurusan = JSON.parse(localStorage.getItem('smkradar_jurusan'));
+                const item = jurusan.find(j => j.id === id);
+                
+                let html = `
+                    <div class="form-container">
+                        <h3>Edit Jurusan</h3>
+                        <button class="btn" onclick="showAdminContent('jurusan')" style="margin-bottom: 20px;">Kembali</button>
+                        
+                        <div class="form-group">
+                            <label>Nama Jurusan</label>
+                            <input type="text" id="editNama" value="${item.nama}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Singkatan</label>
+                            <input type="text" id="editSingkatan" value="${item.singkatan}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Deskripsi</label>
+                            <textarea id="editDeskripsi" rows="4" required>${item.deskripsi}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Ikon</label>
+                            <input type="text" id="editIkon" value="${item.ikon}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Akreditasi</label>
+                            <select id="editAkreditasi">
+                                <option value="A" ${item.akreditasi === 'A' ? 'selected' : ''}>A</option>
+                                <option value="B" ${item.akreditasi === 'B' ? 'selected' : ''}>B</option>
+                                <option value="C" ${item.akreditasi === 'C' ? 'selected' : ''}>C</option>
+                            </select>
+                        </div>
+                        <button class="btn" onclick="saveEditJurusan()">Simpan Perubahan</button>
+                    </div>
+                `;
+                document.getElementById('adminContent').innerHTML = html;
+            }
+            else if (type === 'berita') {
+                const berita = JSON.parse(localStorage.getItem('smkradar_berita'));
+                const item = berita.find(b => b.id === id);
+                
+                let html = `
+                    <div class="form-container">
+                        <h3>Edit Berita</h3>
+                        <button class="btn" onclick="showAdminContent('berita')" style="margin-bottom: 20px;">Kembali</button>
+                        
+                        <div class="form-group">
+                            <label>Judul Berita</label>
+                            <input type="text" id="editJudul" value="${item.judul}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Isi Berita</label>
+                            <textarea id="editIsi" rows="6" required>${item.isi}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal</label>
+                            <input type="date" id="editTanggal" value="${item.tanggal}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Penulis</label>
+                            <input type="text" id="editPenulis" value="${item.penulis}" required>
+                        </div>
+                        <button class="btn" onclick="saveEditBerita()">Simpan Perubahan</button>
+                    </div>
+                `;
+                document.getElementById('adminContent').innerHTML = html;
+            }
+            else if (type === 'nilai') {
+                const nilai = JSON.parse(localStorage.getItem('smkradar_nilai'));
+                const item = nilai.find(n => n.id === id);
+                
+                let html = `
+                    <div class="form-container">
+                        <h3>Edit Nilai</h3>
+                        <button class="btn" onclick="showAdminContent('nilai')" style="margin-bottom: 20px;">Kembali</button>
+                        
+                        <div class="form-group">
+                            <label>Judul Nilai</label>
+                            <input type="text" id="editJudul" value="${item.judul}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Deskripsi</label>
+                            <textarea id="editDeskripsi" rows="4" required>${item.deskripsi}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Ikon</label>
+                            <input type="text" id="editIkon" value="${item.ikon}" required>
+                        </div>
+                        <button class="btn" onclick="saveEditNilai()">Simpan Perubahan</button>
+                    </div>
+                `;
+                document.getElementById('adminContent').innerHTML = html;
+            }
+        }
+
+        // ============================================
+        // FUNGSI CRUD
+        // ============================================
+        function saveAddJurusan() {
+            const jurusan = JSON.parse(localStorage.getItem('smkradar_jurusan'));
+            const newId = Math.max(...jurusan.map(j => j.id)) + 1;
+            
+            const newJurusan = {
+                id: newId,
+                nama: document.getElementById('addNama').value,
+                singkatan: document.getElementById('addSingkatan').value,
+                deskripsi: document.getElementById('addDeskripsi').value,
+                ikon: document.getElementById('addIkon').value,
+                akreditasi: document.getElementById('addAkreditasi').value
+            };
+            
+            jurusan.push(newJurusan);
+            localStorage.setItem('smkradar_jurusan', JSON.stringify(jurusan));
+            
+            alert('Jurusan berhasil ditambahkan!');
+            showAdminContent('jurusan');
+            displayJurusan();
+        }
+
+        function saveEditJurusan() {
+            const jurusan = JSON.parse(localStorage.getItem('smkradar_jurusan'));
+            const index = jurusan.findIndex(j => j.id === currentEditId);
+            
+            jurusan[index] = {
+                id: currentEditId,
+                nama: document.getElementById('editNama').value,
+                singkatan: document.getElementById('editSingkatan').value,
+                deskripsi: document.getElementById('editDeskripsi').value,
+                ikon: document.getElementById('editIkon').value,
+                akreditasi: document.getElementById('editAkreditasi').value
+            };
+            
+            localStorage.setItem('smkradar_jurusan', JSON.stringify(jurusan));
+            
+            alert('Jurusan berhasil diupdate!');
+            showAdminContent('jurusan');
+            displayJurusan();
+        }
+
+        function saveAddBerita() {
+            const berita = JSON.parse(localStorage.getItem('smkradar_berita'));
+            const newId = Math.max(...berita.map(b => b.id)) + 1;
+            
+            const newBerita = {
+                id: newId,
+                judul: document.getElementById('addJudul').value,
+                isi: document.getElementById('addIsi').value,
+                tanggal: document.getElementById('addTanggal').value,
+                penulis: document.getElementById('addPenulis').value,
+                views: 0
+            };
+            
+            berita.push(newBerita);
+            localStorage.setItem('smkradar_berita', JSON.stringify(berita));
+            
+            alert('Berita berhasil ditambahkan!');
+            showAdminContent('berita');
+            displayBerita();
+        }
+
+        function saveEditBerita() {
+            const berita = JSON.parse(localStorage.getItem('smkradar_berita'));
+            const index = berita.findIndex(b => b.id === currentEditId);
+            
+            berita[index] = {
+                id: currentEditId,
+                judul: document.getElementById('editJudul').value,
+                isi: document.getElementById('editIsi').value,
+                tanggal: document.getElementById('editTanggal').value,
+                penulis: document.getElementById('editPenulis').value,
+                views: berita[index].views
+            };
+            
+            localStorage.setItem('smkradar_berita', JSON.stringify(berita));
+            
+            alert('Berita berhasil diupdate!');
+            showAdminContent('berita');
+            displayBerita();
+        }
+
+        function saveAddNilai() {
+            const nilai = JSON.parse(localStorage.getItem('smkradar_nilai'));
+            const newId = Math.max(...nilai.map(n => n.id)) + 1;
+            
+            const newNilai = {
+                id: newId,
+                judul: document.getElementById('addJudul').value,
+                deskripsi: document.getElementById('addDeskripsi').value,
+                ikon: document.getElementById('addIkon').value
+            };
+            
+            nilai.push(newNilai);
+            localStorage.setItem('smkradar_nilai', JSON.stringify(nilai));
+            
+            alert('Nilai berhasil ditambahkan!');
+            showAdminContent('nilai');
+            displayNilai();
+        }
+
+        function saveEditNilai() {
+            const nilai = JSON.parse(localStorage.getItem('smkradar_nilai'));
+            const index = nilai.findIndex(n => n.id === currentEditId);
+            
+            nilai[index] = {
+                id: currentEditId,
+                judul: document.getElementById('editJudul').value,
+                deskripsi: document.getElementById('editDeskripsi').value,
+                ikon: document.getElementById('editIkon').value
+            };
+            
+            localStorage.setItem('smkradar_nilai', JSON.stringify(nilai));
+            
+            alert('Nilai berhasil diupdate!');
+            showAdminContent('nilai');
+            displayNilai();
+        }
+
+        function deleteItem(type, id) {
+            if (confirm('Yakin ingin menghapus data ini?')) {
+                let data = JSON.parse(localStorage.getItem(`smkradar_${type}`));
+                data = data.filter(item => item.id !== id);
+                localStorage.setItem(`smkradar_${type}`, JSON.stringify(data));
+                
+                alert('Data berhasil dihapus!');
+                showAdminContent(type);
+                
+                // Refresh tampilan
+                if (type === 'jurusan') displayJurusan();
+                if (type === 'berita') displayBerita();
+                if (type === 'nilai') displayNilai();
+            }
+        }
+
+        function saveVisi() {
+            const visi = document.getElementById('editVisi').value;
+            localStorage.setItem('smkradar_visi', visi);
+            alert('Visi berhasil disimpan!');
+            displayVisiMisi();
+        }
+
+        function addMisi() {
+            const misi = JSON.parse(localStorage.getItem('smkradar_misi'));
+            misi.push('Misi baru');
+            localStorage.setItem('smkradar_misi', JSON.stringify(misi));
+            showAdminContent('visimisi');
+        }
+
+        function deleteMisi(index) {
+            const misi = JSON.parse(localStorage.getItem('smkradar_misi'));
+            misi.splice(index, 1);
+            localStorage.setItem('smkradar_misi', JSON.stringify(misi));
+            showAdminContent('visimisi');
+        }
+
+        function saveAllMisi() {
+            const misi = [];
+            let i = 0;
+            while (document.getElementById(`misi${i}`)) {
+                misi.push(document.getElementById(`misi${i}`).value);
+                i++;
+            }
+            localStorage.setItem('smkradar_misi', JSON.stringify(misi));
+            alert('Semua misi berhasil disimpan!');
+            displayVisiMisi();
+        }
+
+        // ============================================
+        // FUNGSI LOGIN/LOGOUT
+        // ============================================
+        function showModal(type) {
+            document.getElementById(`${type}Modal`).classList.add('active');
+        }
+
+        function hideModal(type) {
+            document.getElementById(`${type}Modal`).classList.remove('active');
+        }
+
+        function loginAdmin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                hideModal('login');
+                document.getElementById('adminPanel').classList.add('active');
+                showAdminContent('jurusan');
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        // ============================================
+        // FUNGSI UTILITY
+        // ============================================
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            displayVisiMisi();
+            displayJurusan();
+            displayBerita();
+            displayNilai();
+
+            // Mobile menu toggle
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                document.getElementById('navbar').classList.toggle('active');
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
